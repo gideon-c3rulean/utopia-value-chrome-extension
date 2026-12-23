@@ -54,6 +54,7 @@ Requires Node 20+ and Python 3 with Pillow (icons only).
 
 \`\`\`bash
 npm install
+npm run icons            # generate icons/*.png (binary icons are not committed via the API push; regenerate before loading or packaging)
 npm test                 # unit + live read-only API smoke tests
 npm run test:unit        # unit tests only (UVDC_LIVE=0)
 npm run icons            # regenerate icons/*.png

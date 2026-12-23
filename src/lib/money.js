@@ -32,6 +32,12 @@ UVDC.currencyForHost = function (hostname) {
   }
   if (/(^|\.)bizbuysell\.com$/.test(h)) return "USD";
   if (/(^|\.)flippa\.com$/.test(h)) return "USD";
+  // Country-code TLDs of arbitrary broker / marketplace sites.
+  if (/\.(?:com\.au|net\.au|org\.au|au)$/.test(h)) return "AUD";
+  if (/\.(?:co\.uk|org\.uk|me\.uk|uk)$/.test(h)) return "GBP";
+  if (/\.(?:co\.nz|net\.nz|org\.nz|nz)$/.test(h)) return "NZD";
+  if (/\.ca$/.test(h)) return "CAD";
+  if (/\.(?:eu|de|fr|es|it|nl|ie|be|at|pt|fi)$/.test(h)) return "EUR";
   return null;
 };
 

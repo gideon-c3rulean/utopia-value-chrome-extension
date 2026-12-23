@@ -2,8 +2,14 @@
 (function () {
   "use strict";
   const UV = globalThis.UVDC;
-  if (!UV || globalThis.__uvdcLoaded) return;
+  if (!UV) return;
+  if (globalThis.__uvdcLoaded) {
+    // Already running on this page: a repeat injection just re-opens the panel.
+    if (typeof globalThis.__uvdcOpen === "function") globalThis.__uvdcOpen();
+    return;
+  }
   globalThis.__uvdcLoaded = true;
+  const INVOKED = !!globalThis.__uvdcInvoked;
 
   const HOST_ID = "utopia-value-dealcheck-host";
 
@@ -340,7 +346,8 @@
   async function run(initial) {
     const parsed = UV.parseListing(document, location.hostname);
     const listing = isProbablyListing(parsed);
-    if (!listing && !state.open) {
+    // On click-to-run pages always show the panel (manual fields cover missing figures).
+    if (!listing && !state.open && !INVOKED) {
       if (host) host.style.display = "none";
       return;
     }
@@ -350,7 +357,8 @@
     host.style.display = "";
     if (initial) {
       const narrow = Math.min(window.innerWidth || 9999, (window.screen && window.screen.width) || 9999) <= 600;
-      state.open = !!listing && !narrow;
+      state.open = (!!listing || INVOKED) && !narrow;
+      if (INVOKED && narrow) state.open = true;
     }
     await analyse();
   }
@@ -358,6 +366,10 @@
   // Load overlay CSS from the extension package (no remote code).
   let OVERLAY_CSS = "";
   async function loadCss() {
+    if (typeof globalThis.__uvdcCss === "string" && globalThis.__uvdcCss) {
+      OVERLAY_CSS = globalThis.__uvdcCss;
+      return;
+    }
     try {
       const res = await fetch(chrome.runtime.getURL("src/overlay.css"));
       OVERLAY_CSS = await res.text();
@@ -388,6 +400,38 @@
     });
     mo.observe(document.documentElement, { childList: true, subtree: true });
   }
+
+  function openPanel() {
+    if (!host) {
+      state.open = true;
+      run(false).then(() => {
+        if (host) {
+          host.style.display = "";
+          toggle(true);
+        }
+      });
+      return;
+    }
+    host.style.display = "";
+    toggle(true);
+    try {
+      refs.launcher.focus({ preventScroll: true });
+    } catch {
+      /* ignore */
+    }
+  }
+  globalThis.__uvdcOpen = openPanel;
+
+  chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+    if (!sender || sender.id !== chrome.runtime.id || !msg) return false;
+    if (msg.type === "uvdc:open") {
+      openPanel();
+      sendResponse({ ok: true });
+    } else if (msg.type === "uvdc:status") {
+      sendResponse({ ok: true, mounted: !!host });
+    }
+    return false;
+  });
 
   (async function init() {
     await loadCss();

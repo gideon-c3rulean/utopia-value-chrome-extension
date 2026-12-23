@@ -20,3 +20,7 @@ footer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 
 .cta { text-align: center; text-decoration: none; padding: 8px; border-radius: 9px; font-weight: 700; }
 .cta.pro { background: #1f6feb; color: #fff; } .cta.pdf { background: #eef4ff; color: #1f4fa3; border: 1px solid #c9dafc; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.run { background: #f6f8fb; }
+.run-btn { width: 100%; padding: 11px 12px; border-radius: 10px; border: 0; background: #1f6feb; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+.run-btn:disabled { background: #9fb3c8; cursor: not-allowed; }
+.hint.err { color: #9b2525; }

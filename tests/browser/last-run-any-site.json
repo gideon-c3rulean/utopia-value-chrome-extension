@@ -1,0 +1,97 @@
+[
+  {
+    "name": "arbitrary site: no automatic injection before click",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "popup: button label",
+    "pass": true,
+    "detail": "Run DealCheck on this page"
+  },
+  {
+    "name": "popup: shows arbitrary page is supported",
+    "pass": true,
+    "detail": "Works on any website: click to check this page (www.examplebroker.com.au)."
+  },
+  {
+    "name": "arbitrary site: Shadow DOM panel injected after click",
+    "pass": true,
+    "detail": "{\"count\":1,\"verdict\":\"Fair\"}"
+  },
+  {
+    "name": "arbitrary site: generic parser read Guide Price / Turnover / Adjusted Net Profit",
+    "pass": true,
+    "detail": "[\"685000\",\"1950000\",\"242000\",\"AUD\"]"
+  },
+  {
+    "name": "arbitrary site: verdict + multiple + DSCR rendered",
+    "pass": true,
+    "detail": "Fair | Indicative value: A$414k – A$690k (mid A$552k) | 2.83× net profit | 2.29× Pass"
+  },
+  {
+    "name": "arbitrary site: panel styled (CSS delivered without web_accessible_resources)",
+    "pass": true,
+    "detail": "999px"
+  },
+  {
+    "name": "arbitrary site: disclaimer",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "arbitrary site: CTA links",
+    "pass": true,
+    "detail": "https://utopiavalue.co/pricing?utm_source=chrome_ext&utm_medium=extension&utm_campaign=dealcheck"
+  },
+  {
+    "name": "second click: re-opens collapsed panel without duplicating",
+    "pass": true,
+    "detail": "{\"collapsedShown\":false,\"count\":1,\"shown\":true}"
+  },
+  {
+    "name": "third click: still exactly one panel",
+    "pass": true,
+    "detail": "count=1"
+  },
+  {
+    "name": "arbitrary site: manual override recalculates",
+    "pass": true,
+    "detail": "Overpriced"
+  },
+  {
+    "name": "UK broker site: injected and parsed (GBP)",
+    "pass": true,
+    "detail": "[\"Overpriced\",\"295000\",\"410000\",\"88000\",\"GBP\"]"
+  },
+  {
+    "name": "example.com (no figures): panel opens for manual entry",
+    "pass": true,
+    "detail": "{\"count\":1,\"verdict\":\"Needs figures\",\"detailsOpen\":true}"
+  },
+  {
+    "name": "example.com: manual figures produce a verdict",
+    "pass": true,
+    "detail": "Underpriced | 2.67× SDE | 2.43× Pass"
+  },
+  {
+    "name": "popup: marketplace status",
+    "pass": true,
+    "detail": "Supported listing site: the panel runs automatically here, or click to reopen it."
+  },
+  {
+    "name": "marketplace: click re-opens existing panel, no duplicate",
+    "pass": true,
+    "detail": "{\"count\":1,\"shown\":true}"
+  },
+  {
+    "name": "popup: restricted chrome:// page shows clean note and disables button",
+    "pass": true,
+    "detail": "DealCheck can't run on browser pages or the Chrome Web Store. Open a web page (http/https) and try again. disabled=true"
+  },
+  {
+    "name": "no extension console errors",
+    "pass": true,
+    "detail": ""
+  }
+]

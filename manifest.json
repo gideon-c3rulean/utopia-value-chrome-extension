@@ -3,9 +3,11 @@
   "name": "Utopia Value DealCheck",
   "short_name": "DealCheck",
   "version": "1.0.0",
-  "description": "Instant indicative Overpriced / Fair / Underpriced check, valuation multiple and DSCR on business-for-sale listings.",
+  "description": "Instant indicative Overpriced / Fair / Underpriced check, valuation multiple and DSCR on business listings — on the major marketplaces or any page you choose.",
   "permissions": [
-    "storage"
+    "storage",
+    "activeTab",
+    "scripting"
   ],
   "host_permissions": [
     "https://*.bizbuysell.com/*",
@@ -46,6 +48,7 @@
         "src/lib/money.js",
         "src/lib/industries.js",
         "src/lib/engine.js",
+        "src/lib/generic-parser.js",
         "src/lib/parsers.js",
         "src/content.js"
       ],

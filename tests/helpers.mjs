@@ -11,7 +11,7 @@ export function loadLib() {
   const ctx = { console, Intl, URL, setTimeout, clearTimeout, AbortController, fetch: (...a) => globalThis.fetch(...a) };
   ctx.globalThis = ctx;
   vm.createContext(ctx);
-  for (const f of ["constants.js", "money.js", "industries.js", "engine.js", "parsers.js", "api.js"]) {
+  for (const f of ["constants.js", "money.js", "industries.js", "engine.js", "generic-parser.js", "parsers.js", "api.js"]) {
     vm.runInContext(fs.readFileSync(path.join(ROOT, "src/lib", f), "utf8"), ctx, { filename: f });
   }
   return ctx.UVDC;

@@ -73,12 +73,6 @@ function pageTitle(doc) {
  * Generic label → value lookup. Finds an element whose own text is a label
  * (e.g. "Cash Flow:") and returns the text of its value neighbour.
  */
-const LABEL_PATTERNS = {
-  asking: /^(asking\s*price|asking|price|investment\s*level|sale\s*price|list\s*price)\s*:?$/i,
-  revenue: /^(gross\s*revenue|annual\s*revenue|revenue|turnover|annual\s*turnover|sales|annual\s*sales|gross\s*sales|ttm\s*revenue|total\s*revenue)\s*:?$/i,
-  earnings: /^(cash\s*flow|cashflow|sde|seller'?s\s*discretionary\s*earnings|ebitda|adjusted\s*ebitda|net\s*profit|annual\s*profit|profit|net\s*income)\s*:?$/i,
-};
-
 function ownText(el) {
   let s = "";
   for (const n of el.childNodes) if (n.nodeType === 3) s += n.nodeValue;
@@ -86,9 +80,8 @@ function ownText(el) {
 }
 
 function valueNear(el) {
-  // dt → dd, label → next sibling, otherwise parent text minus label.
   if (el.tagName === "DT" && el.nextElementSibling) return textOf(el.nextElementSibling);
-  let sib = el.nextElementSibling;
+  const sib = el.nextElementSibling;
   if (sib && textOf(sib)) return textOf(sib);
   const parent = el.parentElement;
   if (parent) {
@@ -99,42 +92,7 @@ function valueNear(el) {
   return "";
 }
 
-UVDC.genericLabelScan = function (doc) {
-  const found = { asking: null, revenue: null, earnings: null, earningsLabel: null };
-  const candidates = doc.querySelectorAll("dt, th, span, div, p, li, label, strong, b, td, h3, h4");
-  for (const el of candidates) {
-    const t = ownText(el) || (el.children.length === 0 ? textOf(el) : "");
-    if (!t || t.length > 40) continue;
-    for (const key of ["asking", "revenue", "earnings"]) {
-      if (found[key]) continue;
-      if (LABEL_PATTERNS[key].test(t)) {
-        const v = valueNear(el);
-        if (v) {
-          found[key] = v;
-          if (key === "earnings") found.earningsLabel = t;
-        }
-      }
-    }
-  }
-  // Inline "Label: value" in single text blocks.
-  if (!found.asking || !found.revenue || !found.earnings) {
-    const body = clean(doc.body ? doc.body.textContent : "");
-    const inline = (labelRe) => {
-      const re = new RegExp(labelRe + "\\s*:?\\s*((?:(?:USD|AUD|GBP|EUR|CAD|NZD)\\s*)?(?:A\\$|NZ\\$|C\\$|US\\$|\\$|£|€)?\\s*[\\d][\\d,.\\s]*(?:k|m)?(?:\\s*(?:-|–|to)\\s*(?:\\$|£|€)?\\s*[\\d][\\d,.\\s]*(?:k|m|million)?)?(?:\\s*\\(?[A-Z]{3}\\)?)?|undisclosed|not disclosed|available on request|poa)", "i");
-      const m = body.match(re);
-      return m ? m[1] : null;
-    };
-    if (!found.asking) found.asking = inline("(?:asking\\s*price|investment\\s*level)");
-    if (!found.revenue) found.revenue = inline("(?:gross\\s*revenue|annual\\s*revenue|turnover|revenue)");
-    if (!found.earnings) {
-      for (const [label, re] of [["Cash Flow", "cash\\s*flow"], ["EBITDA", "\\bebitda"], ["Net Profit", "net\\s*profit"], ["SDE", "\\bsde"]]) {
-        const v = inline(re);
-        if (v) { found.earnings = v; found.earningsLabel = label; break; }
-      }
-    }
-  }
-  return found;
-};
+// Generic label scanning lives in generic-parser.js (UVDC.genericLabelScan).
 
 function basisFromLabel(label) {
   const l = String(label || "").toLowerCase();
@@ -424,11 +382,25 @@ function parseGeneric(doc, result) {
   applyMoney(result, "askingPrice", "askingText", scan.asking);
   if (result.askingPrice === null && offer) {
     result.askingPrice = Math.round(offer.price);
-    if (offer.currency) result.currency = result.currency || offer.currency;
+    result.askingText = String(offer.price);
+    if (offer.currency && UVDC.isCurrency(offer.currency)) result.currency = result.currency || offer.currency;
   }
   applyMoney(result, "revenue", "revenueText", scan.revenue);
+  if (result.revenue !== null && (scan.revenueMonthly || scan.revenueWeekly)) {
+    result.revenue = UVDC.annualise(result.revenue, scan.revenueMonthly, scan.revenueWeekly);
+    result.notes.push(scan.revenueMonthly ? "Revenue shown monthly — annualised × 12." : "Revenue shown weekly — annualised × 52.");
+  }
   applyMoney(result, "earnings", "earningsText", scan.earnings);
   if (scan.earnings) result.earningsBasis = basisFromLabel(scan.earningsLabel);
+  if (result.earnings !== null && (scan.earningsMonthly || scan.earningsWeekly)) {
+    result.earnings = UVDC.annualise(result.earnings, scan.earningsMonthly, scan.earningsWeekly);
+    result.earningsBasis = "monthly_profit";
+    result.notes.push(scan.earningsMonthly ? "Profit shown monthly — annualised × 12." : "Profit shown weekly — annualised × 52.");
+  }
+  if (!result.currency) {
+    const hints = [scan.asking, scan.revenue, scan.earnings].filter(Boolean).join(" ");
+    result.currency = UVDC.detectCurrencyInText(hints);
+  }
   result.isListing = result.askingPrice !== null || result.revenue !== null || result.earnings !== null;
 }
 

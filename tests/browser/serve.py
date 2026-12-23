@@ -20,6 +20,9 @@ class H(http.server.BaseHTTPRequestHandler):
         elif p.startswith("/business-listing/") and p.endswith("796710"): name = MAP["/seek"]
         elif p.startswith("/business-opportunity/hvac/"): name = MAP["/bbs"]
         elif p.startswith("/business-opportunity/cafe/"): name = MAP["/bbs-xss"]
+        elif p.startswith("/broker/plumbing"): name = "generic_au_broker.html"
+        elif p.startswith("/broker/coffee"): name = "generic_uk_broker.html"
+        elif p in ("", "/"): name = "generic_no_figures.html"
         if not name:
             self.send_response(404); self.end_headers(); return
         body = open(os.path.join(FIX, name), "rb").read()

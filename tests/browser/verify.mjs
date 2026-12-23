@@ -35,7 +35,7 @@ const browser = await puppeteer.launch({
     "--no-sandbox",
     "--disable-gpu",
     "--ignore-certificate-errors",
-    "--host-resolver-rules=MAP *.businessesforsale.com 127.0.0.1:18443, MAP businessesforsale.com 127.0.0.1:18443, MAP *.bizbuysell.com 127.0.0.1:18443, MAP bizbuysell.com 127.0.0.1:18443, MAP flippa.com 127.0.0.1:18443, MAP *.flippa.com 127.0.0.1:18443, MAP *.seekbusiness.com.au 127.0.0.1:18443",
+    "--host-resolver-rules=MAP *.businessesforsale.com 127.0.0.1:18443, MAP businessesforsale.com 127.0.0.1:18443, MAP *.bizbuysell.com 127.0.0.1:18443, MAP bizbuysell.com 127.0.0.1:18443, MAP flippa.com 127.0.0.1:18443, MAP *.flippa.com 127.0.0.1:18443, MAP *.seekbusiness.com.au 127.0.0.1:18443, MAP example.com 127.0.0.1:18443, MAP www.example.com 127.0.0.1:18443, MAP *.examplebroker.com.au 127.0.0.1:18443, MAP *.broker.co.uk 127.0.0.1:18443",
   ],
 });
 

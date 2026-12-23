@@ -20,7 +20,7 @@ const runtimeFiles = ["manifest.json", ...walk("src")];
 test("manifest is MV3 with minimal permissions", () => {
   assert.equal(manifest.manifest_version, 3);
   assert.equal(manifest.name, "Utopia Value DealCheck");
-  assert.deepEqual(manifest.permissions, ["storage"]);
+  assert.deepEqual(manifest.permissions, ["storage", "activeTab", "scripting"]);
   assert.deepEqual(manifest.host_permissions, [
     "https://*.bizbuysell.com/*",
     "https://*.businessesforsale.com/*",
@@ -34,7 +34,7 @@ test("manifest is MV3 with minimal permissions", () => {
 test("no <all_urls>, tabs, cookies, webRequest, remote scripts", () => {
   const all = runtimeFiles.map(read).join("\n");
   assert.ok(!all.includes("<all_urls>"));
-  assert.ok(!/"tabs"|"cookies"|"webRequest"|"history"|"scripting"/.test(JSON.stringify(manifest)));
+  assert.ok(!/"tabs"|"cookies"|"webRequest"|"history"/.test(JSON.stringify(manifest)));
   for (const f of runtimeFiles.filter((f) => f.endsWith(".html"))) {
     assert.ok(!/<script[^>]+src=["']https?:/i.test(read(f)), f);
   }

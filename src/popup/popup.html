@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Utopia Value DealCheck</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="../../icons/icon48.png" width="32" height="32" alt="" />
+      <div>
+        <h1>Utopia Value DealCheck</h1>
+        <p class="sub">Indicative sanity check — not a formal valuation.</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="sites-h">
+      <h2 id="sites-h">Supported listing sites</h2>
+      <ul class="sites">
+        <li><a href="https://www.bizbuysell.com/" target="_blank" rel="noopener noreferrer">BizBuySell</a></li>
+        <li><a href="https://www.businessesforsale.com/" target="_blank" rel="noopener noreferrer">BusinessesForSale</a> (incl. UK, AU, CA, NZ)</li>
+        <li><a href="https://flippa.com/" target="_blank" rel="noopener noreferrer">Flippa</a></li>
+        <li><a href="https://www.seekbusiness.com.au/" target="_blank" rel="noopener noreferrer">SEEK Business</a></li>
+      </ul>
+      <p class="hint">Open a business listing on one of these sites to see the DealCheck panel.</p>
+    </section>
+
+    <section aria-labelledby="key-h">
+      <h2 id="key-h">Utopia Value API key <span class="opt">(optional)</span></h2>
+      <p class="hint">Works without a key using built-in Utopia Value benchmarks. Add a key to use live API results. <a href="https://utopiavalue.co/developers?utm_source=chrome_ext&amp;utm_medium=extension&amp;utm_campaign=dealcheck" target="_blank" rel="noopener noreferrer">Get a key</a></p>
+      <label for="api-key" class="sr">API key</label>
+      <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key" />
+      <p id="key-status" class="status" role="status" aria-live="polite"></p>
+      <div class="row">
+        <button id="save" type="button" class="primary">Save</button>
+        <button id="test" type="button">Test API key</button>
+        <button id="clear" type="button">Clear</button>
+      </div>
+    </section>
+
+    <footer>
+      <a class="cta pro" href="https://utopiavalue.co/pricing?utm_source=chrome_ext&amp;utm_medium=extension&amp;utm_campaign=dealcheck" target="_blank" rel="noopener noreferrer">Pro · US$49/mo</a>
+      <a class="cta pdf" href="https://utopiavalue.co/?utm_source=chrome_ext&amp;utm_medium=extension&amp;utm_campaign=dealcheck" target="_blank" rel="noopener noreferrer">PDF report · US$29</a>
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

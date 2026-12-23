@@ -1,0 +1,147 @@
+[
+  {
+    "name": "extension service worker registered",
+    "pass": true,
+    "detail": "pgohpjebgbblimedjoefknhbmcmlbigj"
+  },
+  {
+    "name": "BFS AU: Shadow DOM injected",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "BFS AU: panel open on listing",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "BFS AU: parsed fields",
+    "pass": true,
+    "detail": "[\"250000\",\"624000\",\"125000\",\"AUD\",\"hospitality\"]"
+  },
+  {
+    "name": "BFS AU: verdict rendered",
+    "pass": true,
+    "detail": "Fair | Indicative value: A$186k – A$309k (mid A$248k)"
+  },
+  {
+    "name": "BFS AU: asking multiple + DSCR",
+    "pass": true,
+    "detail": "2× net profit | 3.24× Pass"
+  },
+  {
+    "name": "BFS AU: disclaimer",
+    "pass": true,
+    "detail": "Indicative sanity check — not a formal valuation."
+  },
+  {
+    "name": "BFS AU: no-key uses indicative engine",
+    "pass": true,
+    "detail": "Indicative sanity check (built-in Utopia Value benchmarks)"
+  },
+  {
+    "name": "CTA Pro link",
+    "pass": true,
+    "detail": "https://utopiavalue.co/pricing?utm_source=chrome_ext&utm_medium=extension&utm_campaign=dealcheck"
+  },
+  {
+    "name": "CTA PDF link",
+    "pass": true,
+    "detail": "https://utopiavalue.co/?utm_source=chrome_ext&utm_medium=extension&utm_campaign=dealcheck"
+  },
+  {
+    "name": "manual override recalculates verdict",
+    "pass": true,
+    "detail": "Fair → Overpriced (7.2× net profit)"
+  },
+  {
+    "name": "DSCR assumption change recalculates",
+    "pass": true,
+    "detail": "0.9× Below 1.0× → 1.44× Pass"
+  },
+  {
+    "name": "panel collapses and re-opens",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "https://flippa.com/11901406-x: overlay + fields",
+    "pass": true,
+    "detail": "{\"verdict\":\"Underpriced\",\"asking\":\"850000\",\"revenue\":\"766000\",\"earnings\":\"444960\",\"currency\":\"USD\",\"multiple\":\"1.91× annualised profit\",\"dscr\":\"3.39× Pass\"}"
+  },
+  {
+    "name": "https://www.seekbusiness.com.au/business-listing/established-corporate-catering-business-13-years-trading/796710: overlay + fields",
+    "pass": true,
+    "detail": "{\"verdict\":\"Fair\",\"asking\":\"250000\",\"revenue\":\"227000\",\"earnings\":\"133000\",\"currency\":\"AUD\",\"multiple\":\"1.88× net profit\",\"dscr\":\"3.44× Pass\"}"
+  },
+  {
+    "name": "https://www.bizbuysell.com/business-opportunity/hvac/2458447/: overlay + fields",
+    "pass": true,
+    "detail": "{\"verdict\":\"Overpriced\",\"asking\":\"1250000\",\"revenue\":\"2300000\",\"earnings\":\"410000\",\"currency\":\"USD\",\"multiple\":\"3.05× cash flow (SDE)\",\"dscr\":\"2.12× Pass\"}"
+  },
+  {
+    "name": "https://uk.businessesforsale.com/uk/credit-profile-specialist-operating-nationwide.aspx: overlay + fields",
+    "pass": true,
+    "detail": "{\"verdict\":\"Needs figures\",\"asking\":\"\",\"revenue\":\"3000000\",\"earnings\":\"\",\"currency\":\"GBP\",\"multiple\":\"—\",\"dscr\":\"—\"}"
+  },
+  {
+    "name": "XSS: malicious listing markup did not execute",
+    "pass": true,
+    "detail": "window.__xss=undefined"
+  },
+  {
+    "name": "XSS: no injected elements in shadow root",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "missing cash flow still renders (revenue-based)",
+    "pass": true,
+    "detail": "Fair | 0.45× revenue"
+  },
+  {
+    "name": "manual cash flow entry produces multiple from earnings",
+    "pass": true,
+    "detail": "3× cash flow (SDE) | 2.16× Pass"
+  },
+  {
+    "name": "popup: default no-key status",
+    "pass": true,
+    "detail": "No API key saved — using the built-in indicative sanity check."
+  },
+  {
+    "name": "popup: invalid key test reports rejection",
+    "pass": true,
+    "detail": "This API key was rejected or has expired."
+  },
+  {
+    "name": "popup: save stores key in chrome.storage.local",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "invalid saved key → indicative fallback with friendly note",
+    "pass": true,
+    "detail": "Indicative sanity check (built-in Utopia Value benchmarks) | Saved API key was rejected or has expired — showing the indicative sanity check. Update the key in Settings. / Listing states net profit, treated as owner earnings (SDE). Adjust if the owner's wage was already deducted."
+  },
+  {
+    "name": "popup: clear removes key",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile: starts collapsed to launcher",
+    "pass": true,
+    "detail": "{\"panelShown\":false,\"launcher\":true}"
+  },
+  {
+    "name": "mobile: opened panel fits viewport",
+    "pass": true,
+    "detail": "width=358"
+  },
+  {
+    "name": "no console errors",
+    "pass": true,
+    "detail": ""
+  }
+]
